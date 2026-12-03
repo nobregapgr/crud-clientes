@@ -1,15 +1,20 @@
 
+from fastapi.middleware.cors import CORSMiddleware
 import schemas
-
 from sqlalchemy.exc import IntegrityError
-
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
-
 from database import SessionLocal
 import models
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 def get_db():

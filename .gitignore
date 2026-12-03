@@ -1,5 +1,15 @@
+
+# Arquivos de configuração e ambiente
 .env
 venv/
+
+# Python
 __pycache__/
 *.pyc
+
+# Node.js
+node_modules/
+dist/
+
+# Editor
 .vscode/
